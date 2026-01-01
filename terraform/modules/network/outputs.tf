@@ -1,0 +1,19 @@
+output "network_id" {
+  description = "Identifier of the network."
+  value       = terraform_data.network.id
+}
+
+output "cidr_block" {
+  description = "Primary CIDR block of the network."
+  value       = var.cidr_block
+}
+
+output "subnet_ids" {
+  description = "Identifiers of the public subnets."
+  value       = terraform_data.subnet[*].id
+}
+
+output "subnet_cidrs" {
+  description = "CIDR blocks of the public subnets, in subnet order."
+  value       = local.subnet_cidrs
+}

@@ -1,0 +1,15 @@
+# Shared interfaces between modules and the chart. Tests fail if an implementation drifts from
+# what is declared here. Specifications that change an interface must change this file too.
+terraform:
+  network:
+    outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs]
+    variables: [name, cidr_block, subnet_count, tags]
+  workload:
+    variables: [name, network_id, subnet_ids, replicas]
+    outputs: [workload_id, placements]
+    consumes:
+      network_id: network.network_id
+      subnet_ids: network.subnet_ids
+helm:
+  platform:
+    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources]
