@@ -5,11 +5,12 @@ terraform:
     outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs]
     variables: [name, cidr_block, subnet_count, tags]
   workload:
-    variables: [name, network_id, subnet_ids, replicas]
-    outputs: [workload_id, placements]
+    variables: [name, network_id, subnet_ids, replicas, identity_name]
+    outputs: [workload_id, placements, identity_name]
     consumes:
       network_id: network.network_id
       subnet_ids: network.subnet_ids
 helm:
   platform:
-    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources]
+    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources,
+             serviceAccount]
