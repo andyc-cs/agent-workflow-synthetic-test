@@ -32,7 +32,7 @@ variable "tags" {
 }
 
 variable "zones" {
-  description = "Availability zones. When non-empty, one public subnet is created per zone in this order and subnet_count is ignored."
+  description = "Availability zone names for public subnets, one subnet per zone in order. Unique, at most 6. Empty means subnet_count applies."
   type        = list(string)
   default     = []
 
