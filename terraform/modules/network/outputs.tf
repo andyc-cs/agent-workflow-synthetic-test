@@ -17,3 +17,13 @@ output "subnet_cidrs" {
   description = "CIDR blocks of the public subnets, in subnet order."
   value       = local.subnet_cidrs
 }
+
+output "subnets_by_zone" {
+  description = "Zone name to that zone's public subnet ID and CIDR. Empty when zones is empty."
+  value = {
+    for index, zone in var.zones : zone => {
+      id   = terraform_data.subnet[index].id
+      cidr = local.subnet_cidrs[index]
+    }
+  }
+}
