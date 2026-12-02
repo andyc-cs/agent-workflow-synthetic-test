@@ -4,6 +4,6 @@ output "workload_id" {
 }
 
 output "placements" {
-  description = "Instance to subnet placements."
+  description = "Instance to subnet placements: instance, subnet_id and zone (zone is null when subnets_by_zone is empty)."
   value       = local.placements
 }
