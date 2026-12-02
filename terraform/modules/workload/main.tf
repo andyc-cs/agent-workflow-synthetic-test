@@ -1,4 +1,6 @@
 locals {
+  identity_name = var.identity_name != "" ? var.identity_name : "${var.name}-identity"
+
   placements = [
     for index in range(var.replicas) : {
       instance  = "${var.name}-${index}"
@@ -12,5 +14,6 @@ resource "terraform_data" "workload" {
     name       = var.name
     network_id = var.network_id
     placements = local.placements
+    identity   = local.identity_name
   }
 }

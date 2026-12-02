@@ -18,3 +18,9 @@ variable "replicas" {
   type        = number
   default     = 2
 }
+
+variable "identity_name" {
+  description = "Name of the workload identity. Defaults to \"<name>-identity\" when empty."
+  type        = string
+  default     = ""
+}
