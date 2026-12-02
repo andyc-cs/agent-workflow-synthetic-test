@@ -1,7 +1,8 @@
 locals {
+  public_count = length(var.zones) > 0 ? length(var.zones) : var.subnet_count
   common_tags = merge({ "managed-by" = "terraform", "module" = "network" }, var.tags)
 
-  subnet_cidrs = [for index in range(var.subnet_count) : cidrsubnet(var.cidr_block, 8, index)]
+  subnet_cidrs = [for index in range(local.public_count) : cidrsubnet(var.cidr_block, 8, index)]
 }
 
 resource "terraform_data" "network" {
@@ -13,10 +14,11 @@ resource "terraform_data" "network" {
 }
 
 resource "terraform_data" "subnet" {
-  count = var.subnet_count
+  count = local.public_count
 
   input = {
     name       = "${var.name}-public-${count.index}"
+    zone       = length(var.zones) > 0 ? var.zones[count.index] : null
     cidr_block = local.subnet_cidrs[count.index]
     network_id = terraform_data.network.id
     tags       = local.common_tags
