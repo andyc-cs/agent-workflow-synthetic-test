@@ -2,10 +2,14 @@
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
+{{/*
+Standard metadata labels. commonLabels are merged in here (the standard labels win on
+conflicts) but never into platform.selectorLabels: selectors are immutable after creation.
+*/}}
 {{- define "platform.labels" -}}
-app.kubernetes.io/name: {{ include "platform.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
-app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- $standard := dict "app.kubernetes.io/name" (include "platform.name" .) "app.kubernetes.io/instance" .Release.Name "app.kubernetes.io/managed-by" .Release.Service -}}
+{{- $labels := merge $standard (deepCopy (.Values.commonLabels | default dict)) -}}
+{{- toYaml $labels -}}
 {{- end -}}
 
 {{- define "platform.serviceAccountName" -}}

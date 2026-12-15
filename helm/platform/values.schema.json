@@ -28,6 +28,7 @@
     "podSecurityContext": {"type": "object"},
     "resources": {"type": "object"},
 <<<<<<< HEAD
+<<<<<<< HEAD
     "serviceAccount": {
       "type": "object",
       "additionalProperties": false,
@@ -37,10 +38,18 @@
         "annotations": {"type": "object", "additionalProperties": {"type": "string"}}
 =======
     "networkPolicy": {
+=======
+    "commonLabels": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "podDisruptionBudget": {
+>>>>>>> 2ca5e1be71f5b8b9de1da1cabb96198b811c4346
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "enabled": {"type": "boolean"},
+<<<<<<< HEAD
         "allowedIngressCidrs": {
           "type": "array",
           "items": {
@@ -49,6 +58,9 @@
           }
         }
 >>>>>>> bbf823c666200d25f352d4292c1d2b39e846b885
+=======
+        "minAvailable": {"type": "integer", "minimum": 0}
+>>>>>>> 2ca5e1be71f5b8b9de1da1cabb96198b811c4346
       }
     }
   }
