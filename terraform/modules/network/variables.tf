@@ -26,7 +26,7 @@ variable "subnet_count" {
 }
 
 variable "zones" {
-  description = "Availability zone names. When non-empty, one public subnet is created per zone (in this order) and subnet_count is ignored."
+  description = "Availability zone names. When non-empty, one public subnet is created per zone (in this order) and empty uses subnet_count."
   type        = list(string)
   default     = []
 
