@@ -25,6 +25,7 @@ variable "subnet_count" {
   }
 }
 
+<<<<<<< HEAD
 variable "zones" {
   description = "Availability zone names. When non-empty, one public subnet is created per zone, in the given order, and subnet_count is ignored."
   type        = list(string)
@@ -39,6 +40,12 @@ variable "zones" {
     condition     = length(var.zones) <= 6
     error_message = "zones must contain at most 6 zones."
   }
+=======
+variable "enable_private_networking" {
+  description = "Create one private subnet per public subnet."
+  type        = bool
+  default     = false
+>>>>>>> 13fe2f4b94ae92b3528cf914c6304ee240700442
 }
 
 variable "tags" {
