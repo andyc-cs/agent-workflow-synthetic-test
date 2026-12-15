@@ -3,8 +3,8 @@
 terraform:
   network:
     outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, private_subnet_ids,
-              private_subnet_cidrs]
-    variables: [name, cidr_block, subnet_count, enable_private_networking, tags]
+              private_subnet_cidrs, subnets_by_zone]
+    variables: [name, cidr_block, subnet_count, zones, enable_private_networking, tags]
   workload:
     variables: [name, network_id, subnet_ids, replicas]
     outputs: [workload_id, placements]
