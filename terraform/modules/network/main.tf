@@ -8,7 +8,7 @@ locals {
 
   # One private subnet per public subnet, numbered from 128 so they never overlap the public ones.
   private_subnet_cidrs = var.enable_private_networking ? [
-    for index in range(var.subnet_count) : cidrsubnet(var.cidr_block, 8, 128 + index)
+    for index in range(length(local.subnet_cidrs)) : cidrsubnet(var.cidr_block, 8, 128 + index)
   ] : []
 
   private_tags = merge(local.common_tags, { "tier" = "private" })
