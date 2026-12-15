@@ -25,6 +25,12 @@ variable "subnet_count" {
   }
 }
 
+variable "enable_private_networking" {
+  description = "Create one private subnet per public subnet."
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "Tags applied to every network resource."
   type        = map(string)
