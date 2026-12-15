@@ -2,10 +2,13 @@
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
+{{/*
+Standard metadata labels plus .Values.commonLabels. Standard labels take precedence.
+Never use this for selectors or pod template labels: selectors are immutable.
+*/}}
 {{- define "platform.labels" -}}
-app.kubernetes.io/name: {{ include "platform.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
-app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- $standard := dict "app.kubernetes.io/name" (include "platform.name" .) "app.kubernetes.io/instance" .Release.Name "app.kubernetes.io/managed-by" .Release.Service -}}
+{{- toYaml (merge $standard (.Values.commonLabels | default dict)) -}}
 {{- end -}}
 
 {{- define "platform.selectorLabels" -}}

@@ -5,6 +5,18 @@
   "required": ["image", "replicaCount", "service", "podSecurityContext", "resources"],
   "properties": {
     "nameOverride": {"type": "string"},
+    "commonLabels": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "podDisruptionBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "minAvailable": {"type": "integer", "minimum": 0}
+      }
+    },
     "image": {
       "type": "object",
       "additionalProperties": false,
