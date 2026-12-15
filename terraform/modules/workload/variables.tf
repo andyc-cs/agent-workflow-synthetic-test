@@ -18,3 +18,9 @@ variable "replicas" {
   type        = number
   default     = 2
 }
+
+variable "subnets_by_zone" {
+  description = "Subnets keyed by zone (network module output subnets_by_zone). When non-empty, instances are spread round-robin across sorted zones."
+  type        = map(object({ id = string, cidr = string }))
+  default     = {}
+}
