@@ -26,6 +26,15 @@
       }
     },
     "podSecurityContext": {"type": "object"},
-    "resources": {"type": "object"}
+    "resources": {"type": "object"},
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {"type": "boolean"},
+        "name": {"type": "string"},
+        "annotations": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    }
   }
 }
