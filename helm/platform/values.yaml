@@ -22,18 +22,15 @@ resources:
   limits:
     memory: 256Mi
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 serviceAccount:
   create: true
   name: ""
   annotations: {}
-=======
+
 networkPolicy:
   enabled: true
   allowedIngressCidrs: []
->>>>>>> bbf823c666200d25f352d4292c1d2b39e846b885
-=======
+
 # Extra labels merged into the metadata labels of every rendered object. They are never
 # added to selector or pod template labels, because selectors are immutable after creation.
 commonLabels: {}
@@ -42,4 +39,3 @@ podDisruptionBudget:
   enabled: true
   # Must not exceed replicaCount; rendering fails otherwise.
   minAvailable: 1
->>>>>>> 2ca5e1be71f5b8b9de1da1cabb96198b811c4346
