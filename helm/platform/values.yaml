@@ -21,3 +21,12 @@ resources:
     memory: 128Mi
   limits:
     memory: 256Mi
+
+# Extra labels merged into the metadata labels of every rendered object. They are never
+# added to selector or pod template labels, because selectors are immutable after creation.
+commonLabels: {}
+
+podDisruptionBudget:
+  enabled: true
+  # Must not exceed replicaCount; rendering fails otherwise.
+  minAvailable: 1

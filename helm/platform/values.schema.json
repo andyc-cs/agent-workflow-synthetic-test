@@ -26,6 +26,18 @@
       }
     },
     "podSecurityContext": {"type": "object"},
-    "resources": {"type": "object"}
+    "resources": {"type": "object"},
+    "commonLabels": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "podDisruptionBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "minAvailable": {"type": "integer", "minimum": 0}
+      }
+    }
   }
 }
