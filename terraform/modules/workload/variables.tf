@@ -24,3 +24,12 @@ variable "identity_name" {
   type        = string
   default     = ""
 }
+
+variable "subnets_by_zone" {
+  description = "Zone name to subnet ID and CIDR (network module output subnets_by_zone). When non-empty, instances are spread round-robin across the zones in sorted order."
+  type = map(object({
+    id   = string
+    cidr = string
+  }))
+  default = {}
+}
