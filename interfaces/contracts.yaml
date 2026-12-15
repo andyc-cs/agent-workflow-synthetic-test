@@ -23,4 +23,8 @@ terraform:
       subnet_ids: network.subnet_ids
 helm:
   platform:
+<<<<<<< HEAD
     values: [nameOverride, image, replicaCount, service, serviceAccount, podSecurityContext, resources]
+=======
+    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources, networkPolicy]
+>>>>>>> 55d9ab1d878d7d6a8ff0ae4da0978de03c3eb32d
