@@ -7,3 +7,8 @@ output "placements" {
   description = "Instance to subnet placements."
   value       = local.placements
 }
+
+output "identity_name" {
+  description = "Name of the identity the workload runs under."
+  value       = local.identity_name
+}
