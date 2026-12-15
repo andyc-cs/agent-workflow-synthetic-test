@@ -2,8 +2,13 @@
 # what is declared here. Specifications that change an interface must change this file too.
 terraform:
   network:
+<<<<<<< HEAD
     outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, subnets_by_zone]
     variables: [name, cidr_block, subnet_count, zones, tags]
+=======
+    outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, private_subnet_ids, private_subnet_cidrs]
+    variables: [name, cidr_block, subnet_count, enable_private_networking, tags]
+>>>>>>> 89e35f61b0baf5d591a913085787f53e1fe578c3
   workload:
     variables: [name, network_id, subnet_ids, replicas]
     outputs: [workload_id, placements]
