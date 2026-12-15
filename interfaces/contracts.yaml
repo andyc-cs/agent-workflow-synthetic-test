@@ -10,7 +10,7 @@ terraform:
     variables: [name, cidr_block, subnet_count, enable_private_networking, tags]
 >>>>>>> 89e35f61b0baf5d591a913085787f53e1fe578c3
   workload:
-    variables: [name, network_id, subnet_ids, replicas]
+    variables: [name, network_id, subnet_ids, replicas, subnets_by_zone]
     outputs: [workload_id, placements]
     consumes:
       network_id: network.network_id

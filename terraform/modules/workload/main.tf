@@ -1,8 +1,11 @@
 locals {
+  zone_names = sort(keys(var.subnets_by_zone))
+
   placements = [
     for index in range(var.replicas) : {
       instance  = "${var.name}-${index}"
-      subnet_id = var.subnet_ids[index % length(var.subnet_ids)]
+      zone      = length(local.zone_names) > 0 ? local.zone_names[index % length(local.zone_names)] : null
+      subnet_id = length(local.zone_names) > 0 ? var.subnets_by_zone[local.zone_names[index % length(local.zone_names)]].id : var.subnet_ids[index % length(var.subnet_ids)]
     }
   ]
 }
