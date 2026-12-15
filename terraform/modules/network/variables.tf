@@ -38,7 +38,7 @@ variable "enable_private_networking" {
 }
 
 variable "zones" {
-  description = "Availability zones. When non-empty, one public subnet is created per zone (in order) instead of subnet_count."
+  description = "Availability zone names. When non-empty, one public subnet is created per zone (in order) instead of subnet_count."
   type        = list(string)
   default     = []
 
