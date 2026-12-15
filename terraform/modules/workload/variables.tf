@@ -13,6 +13,12 @@ variable "subnet_ids" {
   type        = list(string)
 }
 
+variable "subnets_by_zone" {
+  description = "Map of zone name to that zone's subnet (network module output subnets_by_zone). When non-empty, instances are spread round robin across the zones in sorted order."
+  type        = map(object({ id = string, cidr = string }))
+  default     = {}
+}
+
 variable "replicas" {
   description = "Number of workload instances."
   type        = number
