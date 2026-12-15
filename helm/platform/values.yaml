@@ -7,7 +7,9 @@ commonLabels: {}
 image:
   repository: registry.example.invalid/platform/api
   tag: "1.0.0"
-  pullPolicy: IfNotPresent
+  # Pin the image by digest; rendered as repository:tag@digest when set.
+  digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  pullPolicy: Always
 
 replicaCount: 2
 
@@ -28,12 +30,15 @@ serviceAccount:
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 10001
+  seccompProfile:
+    type: RuntimeDefault
 
 resources:
   requests:
     cpu: 100m
     memory: 128Mi
   limits:
+    cpu: 500m
     memory: 256Mi
 
 networkPolicy:
