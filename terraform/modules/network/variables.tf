@@ -46,3 +46,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_private_networking" {
+  description = "Create one private subnet per public subnet when true."
+  type        = bool
+  default     = false
+}
