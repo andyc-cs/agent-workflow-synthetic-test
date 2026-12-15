@@ -36,3 +36,19 @@ variable "enable_private_networking" {
   type        = bool
   default     = false
 }
+
+variable "zones" {
+  description = "Availability zones. When non-empty, one public subnet is created per zone (in order) and subnet_count is ignored."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(distinct(var.zones)) == length(var.zones)
+    error_message = "zone names must be unique"
+  }
+
+  validation {
+    condition     = length(var.zones) <= 6
+    error_message = "zones must contain at most 6 zones."
+  }
+}
