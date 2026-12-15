@@ -18,3 +18,18 @@ variable "replicas" {
   type        = number
   default     = 2
 }
+
+variable "identity_name" {
+  description = "Name of the workload identity. Defaults to \"<name>-identity\" when empty."
+  type        = string
+  default     = ""
+}
+
+variable "subnets_by_zone" {
+  description = "Zone name to subnet ID and CIDR (network module output subnets_by_zone). When non-empty, instances are spread round-robin across the zones in sorted order."
+  type = map(object({
+    id   = string
+    cidr = string
+  }))
+  default = {}
+}

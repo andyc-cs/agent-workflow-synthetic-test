@@ -30,3 +30,25 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_private_networking" {
+  description = "Create one private subnet per public subnet."
+  type        = bool
+  default     = false
+}
+
+variable "zones" {
+  description = "Availability zone names. When non-empty, one public subnet is created per zone (in order) instead of subnet_count."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(distinct(var.zones)) == length(var.zones)
+    error_message = "zone names must be unique"
+  }
+
+  validation {
+    condition     = length(var.zones) <= 6
+    error_message = "zones must contain at most 6 zones."
+  }
+}

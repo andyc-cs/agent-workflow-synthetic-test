@@ -11,6 +11,11 @@ service:
   type: ClusterIP
   port: 8080
 
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 10001
@@ -21,3 +26,7 @@ resources:
     memory: 128Mi
   limits:
     memory: 256Mi
+
+networkPolicy:
+  enabled: true
+  allowedIngressCidrs: []
