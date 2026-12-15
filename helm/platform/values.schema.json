@@ -25,6 +25,15 @@
         "port": {"type": "integer", "minimum": 1, "maximum": 65535}
       }
     },
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {"type": "boolean"},
+        "name": {"type": "string"},
+        "annotations": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
     "podSecurityContext": {"type": "object"},
     "resources": {"type": "object"}
   }
