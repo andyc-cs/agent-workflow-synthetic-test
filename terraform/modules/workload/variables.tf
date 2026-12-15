@@ -19,6 +19,15 @@ variable "replicas" {
   default     = 2
 }
 
+variable "subnets_by_zone" {
+  description = "Zone name to subnet ID and CIDR (network module output subnets_by_zone). When non-empty, instances are spread round-robin across the sorted zones."
+  type = map(object({
+    id   = string
+    cidr = string
+  }))
+  default = {}
+}
+
 variable "identity_name" {
   description = "Name of the identity the workload runs under. Empty means \"<name>-identity\"."
   type        = string

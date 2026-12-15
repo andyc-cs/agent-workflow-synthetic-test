@@ -30,13 +30,11 @@ resources:
   limits:
     memory: 256Mi
 
-<<<<<<< HEAD
 serviceAccount:
   create: true
   name: ""
   annotations: {}
-=======
+
 networkPolicy:
   enabled: true
   allowedIngressCidrs: []
->>>>>>> 36a386496e51b14c59fbe5b09e4475596c386a92

@@ -2,29 +2,17 @@
 # what is declared here. Specifications that change an interface must change this file too.
 terraform:
   network:
-<<<<<<< HEAD
-    outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, subnets_by_zone]
-    variables: [name, cidr_block, subnet_count, zones, tags]
-=======
-    outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, private_subnet_ids, private_subnet_cidrs]
-    variables: [name, cidr_block, subnet_count, enable_private_networking, tags]
->>>>>>> 13fe2f4b94ae92b3528cf914c6304ee240700442
+    outputs: [network_id, cidr_block, subnet_ids, subnet_cidrs, subnets_by_zone, private_subnet_ids,
+              private_subnet_cidrs]
+    variables: [name, cidr_block, subnet_count, zones, enable_private_networking, tags]
   workload:
-    variables: [name, network_id, subnet_ids, replicas, identity_name]
+    variables: [name, network_id, subnet_ids, subnets_by_zone, replicas, identity_name]
     outputs: [workload_id, placements, identity_name]
     consumes:
       network_id: network.network_id
       subnet_ids: network.subnet_ids
+      subnets_by_zone: network.subnets_by_zone
 helm:
   platform:
-<<<<<<< HEAD
-<<<<<<< HEAD
-    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources,
-             serviceAccount]
-=======
-    values: [nameOverride, image, replicaCount, service, podSecurityContext, resources, networkPolicy]
->>>>>>> 36a386496e51b14c59fbe5b09e4475596c386a92
-=======
     values: [nameOverride, commonLabels, podDisruptionBudget, image, replicaCount, service,
-             podSecurityContext, resources]
->>>>>>> fd0142b3084886444c8d374dff0f50758e4471ba
+             podSecurityContext, resources, serviceAccount, networkPolicy]

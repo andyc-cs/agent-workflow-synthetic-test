@@ -18,7 +18,6 @@ output "subnet_cidrs" {
   value       = local.subnet_cidrs
 }
 
-<<<<<<< HEAD
 output "subnets_by_zone" {
   description = "Map of zone name to that zone's public subnet ID and CIDR. Empty when zones is empty."
   value = {
@@ -27,7 +26,8 @@ output "subnets_by_zone" {
       cidr = local.subnet_cidrs[index]
     }
   }
-=======
+}
+
 output "private_subnet_ids" {
   description = "Identifiers of the private subnets (empty when private networking is disabled)."
   value       = terraform_data.private_subnet[*].id
@@ -36,5 +36,4 @@ output "private_subnet_ids" {
 output "private_subnet_cidrs" {
   description = "CIDR blocks of the private subnets, in subnet order (empty when disabled)."
   value       = local.private_subnet_cidrs
->>>>>>> 13fe2f4b94ae92b3528cf914c6304ee240700442
 }

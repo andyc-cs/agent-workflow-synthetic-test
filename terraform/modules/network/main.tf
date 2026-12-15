@@ -1,12 +1,9 @@
 locals {
   common_tags = merge({ "managed-by" = "terraform", "module" = "network" }, var.tags)
 
-<<<<<<< HEAD
   subnet_count = length(var.zones) > 0 ? length(var.zones) : var.subnet_count
 
   subnet_cidrs = [for index in range(local.subnet_count) : cidrsubnet(var.cidr_block, 8, index)]
-=======
-  subnet_cidrs = [for index in range(var.subnet_count) : cidrsubnet(var.cidr_block, 8, index)]
 
   # One private subnet per public subnet, offset into the upper half of the /8 newbits range so
   # they never overlap the public subnets.
@@ -15,7 +12,6 @@ locals {
   ] : []
 
   private_tags = merge(local.common_tags, { "tier" = "private" })
->>>>>>> 13fe2f4b94ae92b3528cf914c6304ee240700442
 }
 
 resource "terraform_data" "network" {
