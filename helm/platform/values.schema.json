@@ -27,8 +27,6 @@
     },
     "podSecurityContext": {"type": "object"},
     "resources": {"type": "object"},
-<<<<<<< HEAD
-<<<<<<< HEAD
     "serviceAccount": {
       "type": "object",
       "additionalProperties": false,
@@ -36,20 +34,13 @@
         "create": {"type": "boolean"},
         "name": {"type": "string"},
         "annotations": {"type": "object", "additionalProperties": {"type": "string"}}
-=======
-    "networkPolicy": {
-=======
-    "commonLabels": {
-      "type": "object",
-      "additionalProperties": {"type": "string"}
+      }
     },
-    "podDisruptionBudget": {
->>>>>>> 2ca5e1be71f5b8b9de1da1cabb96198b811c4346
+    "networkPolicy": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "enabled": {"type": "boolean"},
-<<<<<<< HEAD
         "allowedIngressCidrs": {
           "type": "array",
           "items": {
@@ -57,10 +48,18 @@
             "pattern": "^((25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])/(3[0-2]|[12]?[0-9])$"
           }
         }
->>>>>>> bbf823c666200d25f352d4292c1d2b39e846b885
-=======
+      }
+    },
+    "commonLabels": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "podDisruptionBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
         "minAvailable": {"type": "integer", "minimum": 0}
->>>>>>> 2ca5e1be71f5b8b9de1da1cabb96198b811c4346
       }
     }
   }
