@@ -1,11 +1,20 @@
 nameOverride: ""
 
+# Extra labels added to the metadata of every rendered object. Never added to selectors or pod
+# template labels, because Kubernetes selectors cannot change after creation.
+commonLabels: {}
+
 image:
   repository: registry.example.invalid/platform/api
   tag: "1.0.0"
   pullPolicy: IfNotPresent
 
 replicaCount: 2
+
+# minAvailable must not exceed replicaCount; rendering fails otherwise.
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
 
 service:
   type: ClusterIP
