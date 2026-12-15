@@ -17,3 +17,13 @@ output "subnet_cidrs" {
   description = "CIDR blocks of the public subnets, in subnet order."
   value       = local.subnet_cidrs
 }
+
+output "private_subnet_ids" {
+  description = "Identifiers of the private subnets, in subnet order (empty when disabled)."
+  value       = terraform_data.private_subnet[*].id
+}
+
+output "private_subnet_cidrs" {
+  description = "CIDR blocks of the private subnets, in subnet order (empty when disabled)."
+  value       = local.private_subnet_cidrs
+}
