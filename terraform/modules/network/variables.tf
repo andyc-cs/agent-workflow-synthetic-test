@@ -30,3 +30,19 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "zones" {
+  description = "Availability zones; when non-empty, one public subnet is created per zone, in order, overriding subnet_count."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(distinct(var.zones)) == length(var.zones)
+    error_message = "zone names must be unique"
+  }
+
+  validation {
+    condition     = length(var.zones) <= 6
+    error_message = "at most 6 zones are supported"
+  }
+}
