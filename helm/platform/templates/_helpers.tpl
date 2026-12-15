@@ -3,6 +3,14 @@
 {{- end -}}
 
 {{/*
+Namespace every object is rendered into: .Values.namespaceOverride, or the release namespace
+when that is empty. All objects share it, so the ServiceAccount stays bindable by the Deployment.
+*/}}
+{{- define "platform.namespace" -}}
+{{- default .Release.Namespace .Values.namespaceOverride | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{/*
 Standard metadata labels plus .Values.commonLabels. The chart's own labels take precedence on
 key collisions. Never use these for selectors or pod template labels: selectors are immutable.
 */}}

@@ -5,6 +5,7 @@
   "required": ["image", "replicaCount", "service", "podSecurityContext", "resources"],
   "properties": {
     "nameOverride": {"type": "string"},
+    "namespaceOverride": {"type": "string", "maxLength": 63},
     "image": {
       "type": "object",
       "additionalProperties": false,

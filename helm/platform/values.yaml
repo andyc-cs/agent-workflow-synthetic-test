@@ -1,5 +1,9 @@
 nameOverride: ""
 
+# Namespace for every rendered object. Set to "" to use the release namespace instead. Kept
+# out of "default" so workloads and their ServiceAccount never land in the default namespace.
+namespaceOverride: platform
+
 # Extra labels added to the metadata of every rendered object. Never added to selectors or pod
 # template labels, because Kubernetes selectors cannot change after creation.
 commonLabels: {}
