@@ -25,6 +25,28 @@ variable "subnet_count" {
   }
 }
 
+variable "zones" {
+  description = "Availability zone names. When non-empty, one public subnet is created per zone (in this order) and empty uses subnet_count."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(distinct(var.zones)) == length(var.zones)
+    error_message = "zone names must be unique"
+  }
+
+  validation {
+    condition     = length(var.zones) <= 6
+    error_message = "at most 6 zones may be given."
+  }
+}
+
+variable "enable_private_networking" {
+  description = "Create one private subnet per public subnet when true."
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "Tags applied to every network resource."
   type        = map(string)
