@@ -6,11 +6,12 @@ terraform:
               private_subnet_cidrs, subnets_by_zone]
     variables: [name, cidr_block, subnet_count, zones, enable_private_networking, tags]
   workload:
-    variables: [name, network_id, subnet_ids, replicas]
+    variables: [name, network_id, subnet_ids, subnets_by_zone, replicas]
     outputs: [workload_id, placements]
     consumes:
       network_id: network.network_id
       subnet_ids: network.subnet_ids
+      subnets_by_zone: network.subnets_by_zone
 helm:
   platform:
     values: [nameOverride, image, replicaCount, service, podSecurityContext, resources]
