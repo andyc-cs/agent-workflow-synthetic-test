@@ -18,8 +18,13 @@ terraform:
 helm:
   platform:
 <<<<<<< HEAD
+<<<<<<< HEAD
     values: [nameOverride, image, replicaCount, service, podSecurityContext, resources,
              serviceAccount]
 =======
     values: [nameOverride, image, replicaCount, service, podSecurityContext, resources, networkPolicy]
 >>>>>>> 36a386496e51b14c59fbe5b09e4475596c386a92
+=======
+    values: [nameOverride, commonLabels, podDisruptionBudget, image, replicaCount, service,
+             podSecurityContext, resources]
+>>>>>>> fd0142b3084886444c8d374dff0f50758e4471ba
