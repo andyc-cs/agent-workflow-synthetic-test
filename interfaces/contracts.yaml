@@ -13,4 +13,4 @@ terraform:
       subnets_by_zone: network.subnets_by_zone
 helm:
   platform:
-    values: [nameOverride, image, replicaCount, service, serviceAccount, podSecurityContext, resources, networkPolicy]
+    values: [nameOverride, image, replicaCount, service, serviceAccount, podSecurityContext, resources, networkPolicy, commonLabels, podDisruptionBudget]

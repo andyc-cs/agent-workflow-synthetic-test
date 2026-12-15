@@ -2,10 +2,17 @@
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
+{{- /*
+Standard metadata labels plus .Values.commonLabels. The chart's own labels take precedence on
+key collisions. Never use this for selectors or pod template labels: see platform.selectorLabels.
+*/ -}}
 {{- define "platform.labels" -}}
-app.kubernetes.io/name: {{ include "platform.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
-app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- $standard := dict
+      "app.kubernetes.io/name" (include "platform.name" .)
+      "app.kubernetes.io/instance" .Release.Name
+      "app.kubernetes.io/managed-by" .Release.Service -}}
+{{- $labels := merge $standard (.Values.commonLabels | default dict | deepCopy) -}}
+{{- toYaml $labels -}}
 {{- end -}}
 
 {{- define "platform.selectorLabels" -}}
