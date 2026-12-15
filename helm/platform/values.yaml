@@ -26,3 +26,9 @@ resources:
     memory: 128Mi
   limits:
     memory: 256Mi
+
+# Default-deny ingress. When CIDRs are listed, traffic is allowed only from them, on the
+# service port over TCP.
+networkPolicy:
+  enabled: true
+  allowedIngressCidrs: []

@@ -14,4 +14,4 @@ terraform:
 helm:
   platform:
     values: [nameOverride, image, replicaCount, service, podSecurityContext, resources,
-             serviceAccount]
+             serviceAccount, networkPolicy]
